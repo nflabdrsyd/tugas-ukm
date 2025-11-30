@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Boarding Pass</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            color: white;
+            padding: 20px;
+        }
+
+        .boarding-pass {
+            max-width: 400px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 25px;
+            overflow: hidden;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+            color: #333;
+            animation: fadeIn 0.8s ease-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .pass-header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 25px;
+            text-align: center;
+            color: white;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .pass-header::before {
+            content: '';
+            position: absolute;
+            top: -50px;
+            right: -50px;
+            width: 150px;
+            height: 150px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 50%;
+        }
+
+        .airline-logo {
+            font-size: 28px;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+
+        .booking-number {
+            font-family: 'Courier New', monospace;
+            font-size: 20px;
+            font-weight: bold;
+            background: rgba(255,255,255,0.2);
+            padding: 8px 16px;
+            border-radius: 20px;
+            display: inline-block;
+            margin: 10px 0;
+        }
+
+        .status-badge {
+            background: rgba(255,255,255,0.3);
+            padding: 6px 15px;
+            border-radius: 15px;
+            font-size: 12px;
+            font-weight: bold;
+            text-transform: uppercase;
+        }
+
+        .route-section {
+            padding: 30px 25px;
+            background: #f8f9fa;
+        }
+
+        .route-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .city {
+            text-align: center;
+            flex: 1;
+        }
+
+        .city-code {
+            font-size: 32px;
+            font-weight: bold;
+            color: #667eea;
+            margin-bottom: 5px;
+        }
+
+        .city-name {
+            font-size: 12px;
+            color: #666;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .flight-time {
+            font-size: 14px;
+            color: #333;
+            margin-top: 5px;
+            font-weight: 600;
+        }
+
+        .route-divider {
+            flex: 0.5;
+            text-align: center;
+        }
+
+        .plane-icon {
+            font-size: 24px;
+            color: #667eea;
+        }
+
+        .passenger-section {
+            padding: 25px;
+            border-bottom: 1px dashed #e0e0e0;
+        }
+
+        .section-title {
+            font-size: 14px;
+            color: #666;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .passenger-info {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+
+        .info-item {
+            background: #f8f9fa;
+            padding: 12px;
+            border-radius: 12px;
+        }
+
+        .info-label {
+            font-size: 11px;
+            color: #888;
+            text-transform: uppercase;
+            margin-bottom: 4px;
+        }
+
+        .info-value {
+            font-size: 14px;
+            font-weight: 600;
+            color: #333;
+        }
+
+        .flight-section {
+            padding: 25px;
+            background: #f8f9fa;
+        }
+
+        .flight-details {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+
+        .barcode-section {
+            padding: 25px;
+            background: white;
+            text-align: center;
+            border-top: 2px dashed #e0e0e0;
+        }
+
+        .barcode {
+            font-family: 'Courier New', monospace;
+            font-size: 24px;
+            letter-spacing: 3px;
+            margin: 15px 0;
+            color: #333;
+        }
+
+        .scan-hint {
+            font-size: 12px;
+            color: #666;
+            margin-top: 10px;
+        }
+
+        .pass-footer {
+            background: #2c3e50;
+            color: white;
+            padding: 20px;
+            text-align: center;
+            font-size: 11px;
+        }
+
+        @media (max-width: 480px) {
+            .passenger-info,
+            .flight-details {
+                grid-template-columns: 1fr;
+            }
+            
+            .city-code {
+                font-size: 28px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="boarding-pass">
+        <div class="pass-header">
+            <div class="airline-logo">✈️ <span id="airline">Garuda Indonesia</span></div>
+            <div class="booking-number" id="bookingNumber">BKNG123456</div>
+            <div class="status-badge" id="status">CONFIRMED</div>
+            <div style="margin-top: 10px; font-size: 14px; opacity: 0.9;">E-BOARDING PASS</div>
+        </div>
+
+        <div class="route-section">
+            <div class="route-container">
+                <div class="city">
+                    <div class="city-code" id="departureCity">CGK</div>
+                    <div class="city-name">Departure</div>
+                    <div class="flight-time" id="departureTime">14:30</div>
+                </div>
+                
+                <div class="route-divider">
+                    <div class="plane-icon">✈️</div>
+                    <div style="font-size: 12px; color: #666; margin-top: 5px;" id="flightNumber">GA123</div>
+                </div>
+                
+                <div class="city">
+                    <div class="city-code" id="arrivalCity">DPS</div>
+                    <div class="city-name">Arrival</div>
+                    <div class="flight-time" id="arrivalTime">17:00</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="passenger-section">
+            <div class="section-title">
+                <span>👤</span> Passenger Information
+            </div>
+            <div class="passenger-info">
+                <div class="info-item">
+                    <div class="info-label">Full Name</div>
+                    <div class="info-value" id="passengerName">John Doe</div>
+                </div>
+                <div class="info-item">
+                    <div class="info-label">Email</div>
+                    <div class="info-value" id="passengerEmail">john@example.com</div>
+                </div>
+                <div class="info-item">
+                    <div class="info-label">Phone</div>
+                    <div class="info-value" id="passengerPhone">08123456789</div>
+                </div>
+                <div class="info-item">
+                    <div class="info-label">Seats</div>
+                    <div class="info-value" id="seats">2 seat(s)</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="flight-section">
+            <div class="section-title">
+                <span>📋</span> Flight Details
+            </div>
+            <div class="flight-details">
+                <div class="info-item">
+                    <div class="info-label">Flight Date</div>
+                    <div class="info-value" id="flightDate">Dec 15, 2024</div>
+                </div>
+                <div class="info-item">
+                    <div class="info-label">Duration</div>
+                    <div class="info-value" id="duration">2h 30m</div>
+                </div>
+                <div class="info-item">
+                    <div class="info-label">Aircraft</div>
+                    <div class="info-value" id="aircraft">Boeing 737</div>
+                </div>
+                <div class="info-item">
+                    <div class="info-label">Class</div>
+                    <div class="info-value">Economy</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="barcode-section">
+            <div class="section-title">
+                <span>📱</span> Airport Scan
+            </div>
+            <div class="barcode" id="barcodeNumber">
+                ■■■■■ BKNG123456 ■■■■■
+            </div>
+            <div class="scan-hint">
+                Present this barcode at security check
+            </div>
+        </div>
+
+        <div class="pass-footer">
+            <div class="footer-text">
+                <strong>Digital Boarding Pass</strong><br>
+                Generated on <span id="generatedDate">Dec 14, 2024 10:20</span><br>
+                Please arrive at gate 45 minutes before departure
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Ambil data dari URL parameters
+        function getUrlParams() {
+            const params = new URLSearchParams(window.location.search);
+            return {
+                booking: params.get('booking') || 'BKNG123456',
+                passenger: params.get('passenger') || 'John Doe',
+                email: params.get('email') || 'john@example.com',
+                phone: params.get('phone') || '08123456789',
+                airline: params.get('airline') || 'Garuda Indonesia',
+                flight: params.get('flight') || 'GA123',
+                departure: params.get('departure') || 'CGK',
+                arrival: params.get('arrival') || 'DPS',
+                deptTime: params.get('deptTime') || '14:30',
+                arrTime: params.get('arrTime') || '17:00',
+                date: params.get('date') || 'Dec 15, 2024',
+                seats: params.get('seats') || '2',
+                status: params.get('status') || 'CONFIRMED'
+            };
+        }
+
+        // Update tampilan dengan data dari URL
+        function updateBoardingPass() {
+            const data = getUrlParams();
+            
+            document.getElementById('bookingNumber').textContent = data.booking;
+            document.getElementById('passengerName').textContent = data.passenger;
+            document.getElementById('passengerEmail').textContent = data.email;
+            document.getElementById('passengerPhone').textContent = data.phone;
+            document.getElementById('airline').textContent = data.airline;
+            document.getElementById('flightNumber').textContent = data.flight;
+            document.getElementById('departureCity').textContent = data.departure;
+            document.getElementById('arrivalCity').textContent = data.arrival;
+            document.getElementById('departureTime').textContent = data.deptTime;
+            document.getElementById('arrivalTime').textContent = data.arrTime;
+            document.getElementById('flightDate').textContent = data.date;
+            document.getElementById('seats').textContent = data.seats + ' seat(s)';
+            document.getElementById('status').textContent = data.status;
+            document.getElementById('barcodeNumber').textContent = '■■■■■ ' + data.booking + ' ■■■■■';
+            
+            // Set generated date
+            const now = new Date();
+            document.getElementById('generatedDate').textContent = 
+                now.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }) + ' ' +
+                now.toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit' });
+        }
+
+        // Jalankan saat page load
+        document.addEventListener('DOMContentLoaded', updateBoardingPass);
+    </script>
+</body>
+</html>
